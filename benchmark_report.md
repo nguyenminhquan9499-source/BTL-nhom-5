@@ -31,11 +31,6 @@ với 500.000 tiến trình, các phép đo dưới đây tương ứng đúng v
 | Vẽ nội dung bảng kết quả SJF | 100 dòng | 11,7006 ms |
 | Vẽ Gantt SJF | 300 đoạn đầu | 5,7104 ms |
 
-Các số này đo thời gian chương trình cập nhật ListView và vẽ bằng GDI lên bitmap trong
-bộ nhớ. Chúng **không tính thời gian màn hình/compositor đưa hình ảnh ra màn hình**.
-Vì vậy đây là thời gian xử lý phần giao diện trong code, không phải thời gian người
-dùng nhìn thấy hình ảnh xuất hiện trên màn hình.
-
 ## 3. Cách đo
 
 - Dữ liệu được đọc từ `testdata/processes_500000.csv` trên repo nhóm, commit `8266b27`;
@@ -47,14 +42,8 @@ dùng nhìn thấy hình ảnh xuất hiện trên màn hình.
   đa 300 đoạn đầu theo giới hạn GUI.
 - Thời gian cập nhật bảng và vẽ được ghi bằng bộ đo tạm trong bản sao của
   `tongket.cpp`; 
-## 4. Cấu hình máy và compiler
-- Máy: Acer Nitro 5 mã AN515-54
-- Hệ điều hành: Windows 10 
-- CPU: Intel Core i5-9300H / i7-9750H 
-- RAM :8 GB.
-- Compiler đã dùng để đo: g++ 16.1.0 (MSYS2), 64-bit.
-- Cờ build: `-std=c++17 -O2`.
-## 5. Chạy lại benchmark thuật toán
+
+## 4. Chạy lại benchmark thuật toán
 ```powershell
 g++ -std=c++17 -O2 test/benchmark.cpp -o test/benchmark.exe -lcomctl32 -lcomdlg32 -lgdi32 -luser32
 if ($LASTEXITCODE -eq 0) { .\test\benchmark.exe testdata/processes_500000.csv 500000 }
