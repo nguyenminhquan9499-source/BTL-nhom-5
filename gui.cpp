@@ -47,7 +47,7 @@ struct ScheduleResult {
 // =====================================================================
 // 2. THUẬT TOÁN FCFS VÀ SJF (cùng trả về ScheduleResult cho GUI).
 // =====================================================================
-static ScheduleResult run_fcfs(const std::vector<Process>& ps) {
+ ScheduleResult run_fcfs(const std::vector<Process>& ps) {
     if (ps.empty()) throw std::invalid_argument("Chưa có tiến trình để lập lịch.");
     ScheduleResult result;
     result.algorithm = "FCFS";
